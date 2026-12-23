@@ -1,0 +1,9 @@
+#htmlFile{width:100%;margin:1px 0 8px;color:#ffe2b8}
+dialog:not([open]){display:none!important}
+.veil:not([hidden]){position:fixed;inset:0;background:#160a22aa}
+.simpleDialog[open]{display:block;top:50%;left:50%;margin:0;transform:translate(-50%,-50%)}
+#badLink{min-height:100vh;display:grid;place-items:center;text-align:center;color:#ffe4ef;background:radial-gradient(ellipse at 50% 30%,#8e315d,#291329 65%,#090817);padding:24px}
+#badLink h1{position:static;font-size:23px;line-height:1.4;letter-spacing:1px;color:#fff2e7}
+#badLink p{font-size:16px;color:#ffd8de;margin:18px 0 34px}
+#badLink a{font-size:16px;padding:14px 22px;border-radius:30px;background:#ffd9e4;color:#691c44;text-decoration:none}
+#artPreview,#couponImg{user-select:auto;-webkit-touch-callout:default}

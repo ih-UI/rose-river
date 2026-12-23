@@ -1,0 +1,42 @@
+<dialog id="prefs" class="glass">
+<button class="round close" aria-label="关闭">×</button><h2>定制圣诞树</h2>
+<div id="tabs" role="group" aria-label="定制选项"><button data-tab="wordsTab" aria-pressed="true">文字</button><button data-tab="colorTab" aria-pressed="false">配色</button><button data-tab="photoTab" aria-pressed="false">照片</button><button data-tab="letterTab" aria-pressed="false">情书</button><button data-tab="prizeTab" aria-pressed="false">礼盒</button></div>
+<section id="wordsTab">
+<label for="nickname">封面昵称（选填，分享时公开）</label><input type="text" id="nickname" maxlength="12" placeholder="小满"><label for="wish">树顶标题</label><input type="text" id="wish" maxlength="30" placeholder="Merry Christmas">
+<label for="line">写给对方的话</label><input type="text" id="line" maxlength="36" placeholder="可以留空">
+<div class="legend">字体</div><div id="samples"></div>
+</section>
+<section id="colorTab" hidden>
+<div class="split"><span>整套配色</span><button id="restorePink" class="plain">恢复玫瑰粉</button></div>
+<div id="presets"></div><div id="custom"></div>
+<div id="sampleLine">Merry Christmas</div>
+</section>
+<section id="photoTab" hidden>
+<div class="row"><button class="box" id="pick">选择环绕照片</button><button class="box" id="reset">恢复冬日插画</button></div>
+<input id="files" type="file" accept="image/*" multiple hidden><div id="thumbs"></div>
+<p id="desc"></p><div id="captions"></div>
+</section>
+<section id="letterTab" hidden>
+<label for="dear">称呼</label><input type="text" id="dear" maxlength="24" placeholder="亲爱的你">
+<div class="split"><label for="message">藏在爱心信封里的信</label><small id="words"></small></div>
+<textarea id="message" maxlength="360" rows="6" placeholder="写下想告诉对方的话，留空则不附信。"></textarea>
+<label for="sign">落款</label><input type="text" id="sign" maxlength="24" placeholder="你的名字或昵称">
+<div class="split"><button class="plain" id="noLetter">不附情书</button><button class="plain" id="readNow">预览拆信</button></div>
+</section>
+<section id="prizeTab" hidden>
+ <label for="drawAt">第几次拆到金色水晶球</label>
+ <div class="row"><input id="drawRange" type="range" min="1" max="21" step="1"><output id="drawAt" for="drawRange"></output></div>
+ <label for="prizeName">奖品名称</label><input id="prizeName" type="text" maxlength="30">
+ <label for="voucher">兑换券上的话</label><textarea id="voucher" maxlength="80" rows="2"></textarea>
+ <div class="actions"><button id="trial">试拆礼盒</button><button id="sampleCoupon">预览券面</button></div>
+ <p>每次抽到不同的款式，中奖后保留兑换券。试拆只在制作页生效，收礼人从第 1 份开始。</p>
+</section>
+<div class="foot">
+<button type="button" id="letterStatus" class="plain"></button>
+<p id="notice">选照片，写祝福，生成专属链接。</p>
+<div class="row"><button class="box" id="preview">预览</button><button class="box" id="save">生成分享链接</button></div>
+<div id="msg" role="status"></div>
+<div id="result" hidden><label for="shareurl">分享链接已生成</label><input type="text" id="shareurl" readonly><div class="row"><button class="box primary" id="copy">复制链接</button><a id="visit" href="#" rel="noopener" target="_blank">查看成品</a></div><button class="box" id="makeCard">分享封面、贺卡与视频</button></div>
+</div>
+<details id="sent" hidden><summary>我制作的礼物</summary><p>仅在这个浏览器保存照片礼物的链接和撤回权限。请勿清除浏览器数据。已保存的副本无法收回。</p><div id="sentList"></div></details>
+<details id="extra"><summary>离线备份</summary><p>适合电脑浏览器离线查看。请在微信里发上方链接，附件预览可能无法播放。</p><button id="htmlFile" class="box" type="button">保存 HTML 文件</button></details></dialog>

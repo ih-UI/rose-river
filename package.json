@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "fflate": "0.8.2"
+  },
+  "name": "rose-river",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "mobile": "node mobile.cjs",
+    "owner": "node dev.mjs --owner",
+    "start": "node dev.mjs",
+    "build": "node build.cjs",
+    "test:browser": "node test.cjs --live"
+  }
+}

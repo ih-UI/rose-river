@@ -1,0 +1,17 @@
+#loader{position:fixed;inset:0;z-index:50;display:grid;align-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 30%,#812651,#301128 67%,#100c1b);color:#ffdeea}
+#loader i{font:54px Georgia;color:#ffe399;text-shadow:0 0 24px gold}
+#loader b{font:36px face0,Georgia;color:#fff3db}
+#loader p{font-size:16px;line-height:1.7;color:inherit;max-width:320px}
+#loader button{padding:12px 24px;border-radius:30px;background:#ffd4e4;color:#501b3d}
+#loader button[hidden]{display:none}
+#sent,#extra{margin-top:14px;color:#ffcddd;font-size:14px}
+#sent summary,#extra summary{cursor:pointer;padding:8px}
+#sentList>div{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:9px;text-align:center;border-top:1px solid #ffffff22;padding:14px 0}
+#sentList small{grid-column:1/-1;font-size:13px}
+#sentList a,#sentList button{padding:10px 0;color:white;font-size:14px;line-height:22px;background:#fff1;border-radius:20px;text-decoration:none}
+#prefs #msg{font-size:14px;padding:3px 0;line-height:1.6;color:#ffdfbb}
+#msg:empty{display:none}
+#prefs #notice{font-size:14px;line-height:1.6}
+#prefs #save{flex:2}
+#prefs #result input{user-select:all;font-size:16px;width:100%}
+#prefs #result{scroll-margin-top:18px}

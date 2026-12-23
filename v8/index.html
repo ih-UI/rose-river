@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--META-->
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1c0c21"><style>
+/*STYLE*/
+</style>
+</head>
+<body class="opening"><div id="invitation"><div class="mail"><i>✧</i><b>♥</b></div><small>ROSE GALAXY　 /　 01</small><strong>你有一封星光来信</strong><button id="ignite">轻触点亮 ✧</button></div>
+<button id="skip" class="glass">跳过入场</button>
+<canvas id="sky"></canvas><canvas id="lights" style="pointer-events:none"></canvas><canvas id="scene" aria-label="可旋转的银河圣诞树"></canvas>
+<button type="button" id="surprise" aria-label="拆开圣诞礼盒" hidden></button>
+<dialog id="letter" aria-labelledby="toName">
+ <article id="paper">
+  <button type="button" id="fold" aria-label="收起情书">×</button>
+  <div class="printed"><span>Christmas Post</span><svg viewBox="0 0 84 46" aria-hidden="true">
+   <path d="M36 9q12-6 23 0t23 0M36 15q12-6 23 0t23 0M36 21q12-6 23 0t23 0"/>
+   <circle cx="21" cy="23" r="19"/><circle cx="21" cy="23" r="16"/>
+   <path d="M21 10l-6 10h3l-6 10h18l-6-10h3zM21 30v4"/>
+  </svg></div>
+  <h2 id="toName"></h2>
+  <div id="bodyText"></div>
+  <div class="closing"><span class="seal">♥</span><span id="fromName"></span></div>
+ </article>
+</dialog>
+<dialog id="present" aria-label="礼盒里的圣诞水晶球">
+ <button id="leaveGift" aria-label="收起水晶球"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ <button id="shake" aria-label="轻摇水晶球，让雪落下"><canvas id="globe" width="880" height="924"></canvas></button>
+ <div id="giftText" role="status" aria-live="polite"><canvas id="progressStars" width="680" height="58" aria-hidden="true"></canvas><div id="edition"></div><div id="snowHint"></div><div id="cheer"></div></div>
+<div id="giftButtons"><button id="another" class="glass"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8Q4 8 6 4Q9 1 12 8Q15 1 18 4Q20 8 12 8Z"/></svg>再拆一份</button>
+<button id="collect" class="glass">我的收藏</button></div>
+</dialog>
+
+<dialog id="hands" class="glass" aria-labelledby="handTitle">
+ <button class="round close" aria-label="关闭">×</button>
+ <h2 id="handTitle">隔空玩圣诞树</h2>
+ <div class="signs">
+  <div><b>握拳</b><span>让星光聚成树</span></div>
+  <div><b>张开手掌</b><span>散开照片，或收起大图</span></div>
+  <div><b>拇指食指捏合</b><span>放大金框选中的照片</span></div>
+  <div><b>双手比心</b><span>让星光变成爱心</span></div>
+ </div>
+ <p>面对镜头，缓慢移动手掌选照片。双手比心时，让两根食指相接、两根拇指相接，稍停一下。</p>
+ <p>首次加载约 9 MB。视频只在本机识别，不录制、不上传。再点一次手势按钮即可关闭。</p>
+ <button id="enable" class="primary">开启摄像头</button>
+</dialog>
+<div id="handMonitor" hidden><video muted playsinline id="handVideo"></video><span id="handLabel">找找手掌</span></div>
+<dialog id="album" class="sheet" aria-labelledby="albumName">
+ <button class="close round" aria-label="返回水晶球">×</button><span class="kicker">N O Ë L　/　C O L L E C T I O N</span>
+ <h2 id="albumName">我的水晶球</h2><p id="albumTally"></p><div id="shelf"></div>
+</dialog>
+<dialog id="coupon" class="sheet" aria-label="圣诞兑换券">
+ <button class="close round" aria-label="收起兑换券">×</button>
+ <img id="couponImg" alt="金色圣诞兑换券"><div class="actions"><button class="primary" id="couponSave">保存兑换券</button><button id="couponBack">回看水晶球</button></div>
+ <p>把这张券出示给送礼的人，就能兑现这份心意。请保存到相册，换设备也能出示。</p>
+</dialog>
+<dialog id="post" class="sheet" aria-label="分享和保存">
+ <button class="close round" aria-label="关闭分享">×</button>
+ <h2>送出这片星夜</h2>
+ <div id="formats"><button data-format="cover" aria-pressed="true">分享封面</button><button data-format="card" aria-pressed="false">扫码贺卡</button></div>
+ <div id="art"><img id="artPreview" alt="圣诞星夜预览"></div>
+ <p id="exportHint"></p><div class="actions"><button class="primary" id="saveArt">保存封面</button><button id="motion">生成 8 秒视频</button></div>
+ <div class="actions"><button id="copyText">复制文案和链接</button><button id="shareSystem">分享链接</button></div>
+ <p id="postStatus" role="status"></p><textarea id="manualCopy" readonly hidden aria-label="长按复制分享文案"></textarea>
+</dialog>
+<div id="ui">
+<header id="top">
+<div><button class="round glass" id="mute" aria-label="播放或暂停音乐盒" title="音乐盒 · 平安夜" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg></button><button class="round glass" id="eye" aria-label="隐藏界面" title="隐藏界面，轻点恢复"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/></svg></button></div>
+<div id="forWhom" hidden></div><h1 id="title"></h1><div id="caption"></div>
+<div><button class="glass" id="cam" aria-label="视频手势" title="手势控制" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6.5 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8c0 8-9 9-12 4l-4-6q-1-3 2-2l2 2"/></svg><span>手势</span></button>
+<!--EDIT-->
+</div>
+</header>
+<div id="loveLine" hidden></div><div id="tip">滑动旋转 · 点树顶星星重播</div>
+<nav id="bar" class="glass">
+<button data-mode="tree" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 5 7h-2l4 5h-3l4 5H4l4-5H5l4-5H7zM12 19v3"/></svg>聚树</button>
+<button data-mode="cat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V3l5 4h6l5-4v7Q25 21 12 21T4 10M7 13l2-1m6 0 2 1m-6 3h2"/></svg>Kitty</button>
+<button data-mode="space" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4zM19 2v6M16 5h6"/></svg>散开</button>
+<button data-mode="heart" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5z"/></svg>爱心</button>
+<button id="postButton" aria-label="分享与保存"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-8 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>分享</button>
+</nav></div>
+
+<!--PREFS-->
+<div id="view" hidden><button class="round close glass" aria-label="关闭大图">×</button><div id="story" hidden></div><div id="nav"><button class="round glass" id="prev" aria-label="上一张">‹</button><span id="count"></span><button class="round glass" id="next" aria-label="下一张">›</button></div></div><div id="note" role="status"></div>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

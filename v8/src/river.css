@@ -1,0 +1,20 @@
+#invitation:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;z-index:3;background:radial-gradient(ellipse at 50% 43%,#632541ad,#160e25ed 75%);color:#fff2df;pointer-events:auto}
+#invitation strong{font:400 23px Georgia,serif;letter-spacing:.18em}
+#invitation small{color:#efbdac;letter-spacing:.23em;font:11px Georgia}
+.mail{position:relative;width:98px;height:64px;background:linear-gradient(145deg,#fff2e3,#ffb5b9);border:1px solid #fff2d8;border-radius:6px;box-shadow:0 0 56px #ff81aa66;transform:rotate(-8deg);margin-bottom:14px}
+.mail:before{content:"";position:absolute;inset:0;background:#fff2df;clip-path:polygon(0 0,100% 0,50% 64%)}
+.mail b{position:absolute;inset:44% auto auto 39%;color:#cc4268;font-size:22px}
+.mail i{position:absolute;right:-22px;top:-25px;font-size:30px}
+#ignite{pointer-events:auto;padding:12px 25px;border-radius:26px;border:1px solid #fbd8be77;background:#ffb9c41a;color:#fff3dc}
+body.opening #skip{z-index:5}
+#bar.glass{width:min(536px,calc(100vw - 16px));box-sizing:border-box;display:flex;padding:5px;gap:1px;align-items:center;justify-content:center;border:1px solid #ffd1cb42;background:linear-gradient(145deg,#46263cd9,#171226e8);border-radius:30px;box-shadow:0 8px 28px #08021266,inset 0 1px #ffdcc516}
+#bar.glass button{flex:1 1 0;min-width:0;width:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;height:52px;min-height:44px;font-size:12px;letter-spacing:1px;border-radius:24px;color:#ffe7d9}
+#bar.glass button svg{display:block;width:18px;height:18px;margin:0;fill:none;stroke:currentColor;stroke-width:1.55}
+#bar.glass button[aria-pressed=true]{background:linear-gradient(145deg,#fff3d9,#f8adc2);color:#5b2340;box-shadow:0 0 14px #ff92ac44}
+#ui #tip{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 76px)}
+#view:not([hidden]){background:#11091fb8;backdrop-filter:blur(12px)}
+#view canvas{filter:drop-shadow(0 0 16px #ffccba55);animation:printIn .32s ease-out}
+@keyframes printIn{from{opacity:.1;scale:.9;rotate:-3deg}}
+@media(max-height:540px){#bar.glass button{height:36px;min-height:36px;flex-direction:row;font-size:11px}#bar.glass button svg{width:14px}#bar.glass{bottom:5px}}
+@media(prefers-reduced-motion:reduce){#view canvas,#invitation{animation:none}}
+body #note{top:50%;bottom:auto;pointer-events:none}
